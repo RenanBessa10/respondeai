@@ -5,35 +5,320 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Política de Privacidade - RespondeAi</title>
   <style>
+    :root {
+      --primary: #534AB7;
+      --primary-light: #EAE8F8;
+      --primary-dark: #3D3589;
+      --surface: #FFFFFF;
+      --background: #F0EFF8;
+      --on-surface: #1C1B1F;
+      --on-surface-variant: #49454F;
+      --outline: #CAC4D0;
+      --shadow-1: 0 1px 2px rgba(0,0,0,0.10), 0 1px 3px 1px rgba(0,0,0,0.06);
+      --shadow-2: 0 1px 2px rgba(0,0,0,0.10), 0 2px 6px 2px rgba(0,0,0,0.08);
+      --shadow-3: 0 4px 8px 3px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #333; background: #f9f9f9; }
-    .container { max-width: 800px; margin: 0 auto; padding: 60px 24px; }
-    header { text-align: center; margin-bottom: 48px; }
-    header h1 { font-size: 32px; font-weight: 700; color: #534AB7; margin-bottom: 8px; }
-    header p { font-size: 14px; color: #888; }
-    .card { background: #fff; border-radius: 12px; padding: 32px; margin-bottom: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
-    h2 { font-size: 18px; font-weight: 600; color: #534AB7; margin-bottom: 16px; }
-    p { font-size: 15px; line-height: 1.7; color: #555; margin-bottom: 12px; }
-    ul { padding-left: 20px; margin-bottom: 12px; }
-    li { font-size: 15px; line-height: 1.7; color: #555; margin-bottom: 6px; }
-    footer { text-align: center; margin-top: 48px; font-size: 13px; color: #aaa; }
-    a { color: #534AB7; }
+
+    body {
+      font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--on-surface);
+      background: var(--background);
+      min-height: 100vh;
+    }
+
+    .page-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    /* ── Header ── */
+    .header-paper {
+      background: var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 40px 40px 36px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-paper::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .header-paper::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 20px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 100px;
+      padding: 6px 16px 6px 10px;
+      margin-bottom: 20px;
+    }
+
+    .brand-icon {
+      width: 28px; height: 28px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .brand-icon svg { width: 16px; height: 16px; }
+
+    .brand-badge span {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.92);
+      letter-spacing: 0.3px;
+    }
+
+    .header-paper h1 {
+      font-size: 30px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .header-paper .subtitle {
+      font-size: 14px;
+      color: rgba(255,255,255,0.72);
+      position: relative;
+    }
+
+    /* ── Section Cards ── */
+    .paper-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 28px 32px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-1);
+      transition: box-shadow 0.2s ease;
+    }
+
+    .paper-card:hover {
+      box-shadow: var(--shadow-2);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .section-number {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    h2 {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.4;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+      margin-bottom: 10px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      padding-left: 4px;
+      margin-bottom: 12px;
+      list-style: none;
+    }
+
+    li {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--on-surface-variant);
+      padding: 5px 0 5px 24px;
+      position: relative;
+    }
+
+    li::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 14px;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      opacity: 0.6;
+    }
+
+    li:last-child { margin-bottom: 0; }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .chip svg {
+      width: 14px; height: 14px;
+      flex-shrink: 0;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    strong { color: var(--on-surface); font-weight: 600; }
+
+    /* ── Contact Card (tonal) ── */
+    .paper-card--tonal {
+      background: var(--primary-light);
+      box-shadow: none;
+      border: 1px solid rgba(83,74,183,0.15);
+    }
+
+    .paper-card--tonal:hover {
+      box-shadow: none;
+    }
+
+    .paper-card--tonal h2,
+    .paper-card--tonal .section-number {
+      color: var(--primary-dark);
+    }
+
+    .paper-card--tonal .section-number {
+      background: rgba(83,74,183,0.15);
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(83,74,183,0.12);
+    }
+
+    .contact-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .contact-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      min-width: 68px;
+    }
+
+    .contact-value {
+      font-size: 15px;
+      color: var(--on-surface-variant);
+    }
+
+    /* ── Divider ── */
+    .section-divider {
+      height: 1px;
+      background: var(--outline);
+      opacity: 0.4;
+      margin: 6px 0 20px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      font-size: 13px;
+      color: var(--on-surface-variant);
+      opacity: 0.6;
+    }
+
+    @media (max-width: 600px) {
+      .page-wrapper { padding: 24px 16px 48px; }
+      .header-paper { padding: 28px 24px; border-radius: var(--radius-md); }
+      .header-paper h1 { font-size: 24px; }
+      .paper-card { padding: 22px 20px; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>RespondeAi</h1>
-      <p>Política de Privacidade — Última atualização: abril de 2026</p>
-    </header>
+  <div class="page-wrapper">
 
-    <div class="card">
-      <h2>1. Sobre este aplicativo</h2>
+    <!-- Header -->
+    <div class="header-paper">
+      <div class="brand-badge">
+        <div class="brand-icon">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="8" cy="8" r="7" fill="#534AB7"/>
+            <path d="M5 8.5L7 10.5L11 6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span>RespondeAi · Roar Digital</span>
+      </div>
+      <h1>Política de Privacidade</h1>
+      <p class="subtitle">Última atualização: abril de 2026</p>
+    </div>
+
+    <!-- 1 -->
+    <div class="paper-card">
+      <div class="section-header">
+        <div class="section-number">1</div>
+        <h2>Sobre este aplicativo</h2>
+      </div>
       <p>O RespondeAi é uma plataforma de automação de atendimento ao cliente via Instagram Direct e WhatsApp, desenvolvida pela Roar Digital. Este aplicativo utiliza a API do Instagram da Meta para receber e responder mensagens diretas em nome de contas comerciais que contratam nossos serviços.</p>
     </div>
 
-    <div class="card">
-      <h2>2. Dados que coletamos</h2>
+    <!-- 2 -->
+    <div class="paper-card">
+      <div class="section-header">
+        <div class="section-number">2</div>
+        <h2>Dados que coletamos</h2>
+      </div>
       <p>Para prestar o serviço de atendimento automatizado, o RespondeAi acessa e processa os seguintes dados:</p>
       <ul>
         <li>Identificador do usuário do Instagram (user ID) que envia a mensagem</li>
@@ -43,8 +328,12 @@
       <p>Não coletamos senhas, dados bancários, documentos de identidade ou qualquer dado sensível dos usuários.</p>
     </div>
 
-    <div class="card">
-      <h2>3. Como utilizamos os dados</h2>
+    <!-- 3 -->
+    <div class="paper-card">
+      <div class="section-header">
+        <div class="section-number">3</div>
+        <h2>Como utilizamos os dados</h2>
+      </div>
       <p>Os dados coletados são utilizados exclusivamente para:</p>
       <ul>
         <li>Processar a mensagem recebida e gerar uma resposta automática adequada</li>
@@ -54,24 +343,45 @@
       <p>As mensagens são processadas em tempo real e não são armazenadas permanentemente em nossos servidores após o processamento da resposta.</p>
     </div>
 
-    <div class="card">
-      <h2>4. Compartilhamento de dados</h2>
+    <!-- 4 -->
+    <div class="paper-card">
+      <div class="section-header">
+        <div class="section-number">4</div>
+        <h2>Compartilhamento de dados</h2>
+      </div>
       <p>Os dados das mensagens podem ser processados pelos seguintes serviços terceiros:</p>
-      <ul>
-        <li><strong>Anthropic (Claude API):</strong> para geração de respostas inteligentes</li>
-        <li><strong>Meta (Instagram Graph API):</strong> para envio e recebimento de mensagens</li>
-        <li><strong>Google (Sheets API):</strong> para consulta da base de conhecimento do negócio</li>
-      </ul>
-      <p>Não vendemos, alugamos ou compartilhamos dados pessoais com terceiros para fins comerciais.</p>
+      <div class="chip-list">
+        <span class="chip">
+          <svg viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Anthropic (Claude API)
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 14 14" fill="none"><rect x="2" y="2" width="10" height="10" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M5 7h4M7 5v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Meta (Instagram Graph API)
+        </span>
+        <span class="chip">
+          <svg viewBox="0 0 14 14" fill="none"><path d="M2 4h10v7a1 1 0 01-1 1H3a1 1 0 01-1-1V4z" stroke="currentColor" stroke-width="1.2"/><path d="M2 4l5 4 5-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          Google (Sheets API)
+        </span>
+      </div>
+      <p style="margin-top:16px;">Não vendemos, alugamos ou compartilhamos dados pessoais com terceiros para fins comerciais.</p>
     </div>
 
-    <div class="card">
-      <h2>5. Retenção de dados</h2>
+    <!-- 5 -->
+    <div class="paper-card">
+      <div class="section-header">
+        <div class="section-number">5</div>
+        <h2>Retenção de dados</h2>
+      </div>
       <p>As mensagens processadas não são armazenadas permanentemente. Logs de execução podem ser mantidos por até 30 dias para fins de depuração técnica, sendo excluídos automaticamente após esse período.</p>
     </div>
 
-    <div class="card">
-      <h2>6. Direitos dos usuários</h2>
+    <!-- 6 -->
+    <div class="paper-card">
+      <div class="section-header">
+        <div class="section-number">6</div>
+        <h2>Direitos dos usuários</h2>
+      </div>
       <p>Os usuários têm o direito de:</p>
       <ul>
         <li>Solicitar informações sobre os dados processados</li>
@@ -81,24 +391,40 @@
       <p>Para exercer esses direitos, entre em contato pelo e-mail: <a href="mailto:bessinha92@gmail.com">bessinha92@gmail.com</a></p>
     </div>
 
-    <div class="card">
-      <h2>7. Segurança</h2>
+    <!-- 7 -->
+    <div class="paper-card">
+      <div class="section-header">
+        <div class="section-number">7</div>
+        <h2>Segurança</h2>
+      </div>
       <p>Adotamos medidas técnicas e organizacionais adequadas para proteger os dados processados, incluindo comunicação criptografada via HTTPS, tokens de acesso com validade limitada e acesso restrito à infraestrutura de produção.</p>
     </div>
 
-    <div class="card">
-      <h2>8. Contato</h2>
-      <p>Para dúvidas sobre esta política de privacidade ou sobre o tratamento de dados, entre em contato:</p>
-      <ul>
-        <li><strong>Empresa:</strong> Roar Digital</li>
-        <li><strong>E-mail:</strong> <a href="mailto:bessinha92@gmail.com">bessinha92@gmail.com</a></li>
-        <li><strong>Site:</strong> <a href="https://respondeairp.com">respondeairp.com</a></li>
-      </ul>
+    <!-- 8 – Contact (tonal card) -->
+    <div class="paper-card paper-card--tonal">
+      <div class="section-header">
+        <div class="section-number">8</div>
+        <h2>Contato</h2>
+      </div>
+      <p style="margin-bottom:14px;">Para dúvidas sobre esta política de privacidade ou sobre o tratamento de dados:</p>
+      <div class="contact-row">
+        <span class="contact-label">Empresa</span>
+        <span class="contact-value">Roar Digital</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">E-mail</span>
+        <span class="contact-value"><a href="mailto:bessinha92@gmail.com">bessinha92@gmail.com</a></span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Site</span>
+        <span class="contact-value"><a href="https://respondeairp.com">respondeairp.com</a></span>
+      </div>
     </div>
 
     <footer>
       <p>© 2026 RespondeAi — Roar Digital. Todos os direitos reservados.</p>
     </footer>
+
   </div>
 </body>
 </html>
